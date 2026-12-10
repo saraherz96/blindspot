@@ -1,0 +1,78 @@
+
+
+# =========================
+# Python
+# =========================
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# =========================
+# Frontend / Node.js
+# =========================
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+
+# =========================
+# Confidential client data
+# =========================
+data/
+uploads/
+transcripts/
+private/
+exports/
+backups/
+
+# =========================
+# Relate databases
+# =========================
+*.rl
+*.rl.*
+*.wal
+*.lock
+
+# Allow synthetic hackathon demo
+!examples/demo_graph.rl
+
+# =========================
+# Secrets and credentials
+# =========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# =========================
+# AI models
+# =========================
+models/
+*.gguf
+*.safetensors
+
+# =========================
+# Logs and temporary files
+# =========================
+*.log
+*.tmp
+temp/
+tmp/
+
+# =========================
+# IDE and operating system
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

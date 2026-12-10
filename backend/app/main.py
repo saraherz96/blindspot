@@ -1,13 +1,18 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
 import psutil
+
+from app.api.projects import router as projects_router
+
 
 app = FastAPI(
     title="BlindSpot API",
     description="Private Discovery Intelligence",
     version="0.1.0"
 )
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -21,8 +26,12 @@ app.add_middleware(
 )
 
 
+app.include_router(projects_router)
+
+
 @app.get("/")
 def root():
+
     return {
         "application": "BlindSpot",
         "version": "0.1.0",
@@ -35,6 +44,7 @@ def root():
 
 @app.get("/health")
 def health():
+
     return {
         "status": "ok",
         "service": "blindspot-api"
@@ -43,6 +53,7 @@ def health():
 
 @app.get("/api/system/resources")
 def system_resources():
+
     memory = psutil.virtual_memory()
 
     return {
