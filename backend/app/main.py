@@ -1,0 +1,57 @@
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+import psutil
+
+app = FastAPI(
+    title="BlindSpot API",
+    description="Private Discovery Intelligence",
+    version="0.1.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
+
+
+@app.get("/")
+def root():
+    return {
+        "application": "BlindSpot",
+        "version": "0.1.0",
+        "tagline": (
+            "Discover what you don't know. "
+            "Protect what you already know."
+        )
+    }
+
+
+@app.get("/health")
+def health():
+    return {
+        "status": "ok",
+        "service": "blindspot-api"
+    }
+
+
+@app.get("/api/system/resources")
+def system_resources():
+    memory = psutil.virtual_memory()
+
+    return {
+        "total_ram_gb": round(
+            memory.total / 1024**3, 2
+        ),
+        "available_ram_gb": round(
+            memory.available / 1024**3, 2
+        ),
+        "cpu_count": psutil.cpu_count(),
+        "memory_usage_percent": memory.percent
+    }
