@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+from app.api.privacy import router as privacy_router
 import psutil
 
 from app.api.projects import router as projects_router
@@ -27,6 +27,7 @@ app.add_middleware(
 
 
 app.include_router(projects_router)
+app.include_router(privacy_router)
 
 
 @app.get("/")
