@@ -5,6 +5,7 @@ from app.api.privacy import router as privacy_router
 import psutil
 from app.api.intelligence import router as intelligence_router
 from app.api.projects import router as projects_router
+from app.api.graph import router as graph_router
 
 
 app = FastAPI(
@@ -29,6 +30,7 @@ app.add_middleware(
 app.include_router(projects_router)
 app.include_router(privacy_router)
 app.include_router(intelligence_router)
+app.include_router(graph_router)
 
 
 @app.get("/")
