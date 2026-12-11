@@ -1,9 +1,18 @@
 
 from types import SimpleNamespace
-
+import pytest
 from app.knowledge.discovery_rules import DISCOVERY_RULES
 from app.engines.blindspot_engine import blindspot_engine
 from app.services.graph_service import graph_service
+
+@pytest.fixture(autouse=True)
+def mock_answer_overrides(monkeypatch):
+
+    monkeypatch.setattr(
+        blindspot_engine,
+        "get_answer_overrides",
+        lambda project_id: {}
+    )
 
 
 def mock_graph(monkeypatch, description):

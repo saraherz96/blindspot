@@ -8,6 +8,8 @@ from app.api.projects import router as projects_router
 from app.api.graph import router as graph_router
 from app.api.blindspots import router as blindspots_router
 from app.api.questions import router as questions_router
+from app.api.discovery import router as discovery_router
+
 
 app = FastAPI(
     title="BlindSpot API",
@@ -34,7 +36,7 @@ app.include_router(intelligence_router)
 app.include_router(graph_router)
 app.include_router(blindspots_router)
 app.include_router(questions_router)
-
+app.include_router(discovery_router)
 
 @app.get("/")
 def root():

@@ -27,9 +27,39 @@ class BlindSpotEngine:
         "Stakeholder"
     }
 
+
+    def get_answer_overrides(
+        self,
+        project_id: str
+    ) -> dict:
+
+        query = """
+        MATCH (b:BlindSpot)
+        WHERE b.answer_override = true
+
+        RETURN
+            b.id AS id,
+            b.status AS status
+        """
+
+        results = relate_service.execute(
+            project_id,
+            query
+        )
+
+        return {
+            row["id"]: row["status"]
+            for row in results
+        }
+
+
     def detect(self, project_id: str) -> BlindSpotResponse:
 
         graph = graph_service.get_graph(project_id)
+        answer_overrides = self.get_answer_overrides(
+           project_id
+        )
+        
 
         context_nodes = [
             node for node in graph.nodes
@@ -112,6 +142,8 @@ class BlindSpotEngine:
                 "BlindSpot",
                 rule["id"]
             )
+            if blindspot_id in answer_overrides:
+              status = answer_overrides[blindspot_id]  
 
             blindspot = BlindSpot(
                 id=blindspot_id,
