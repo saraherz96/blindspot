@@ -1,0 +1,1 @@
+NovaRetail wants to automate customer service using an AI agent. The agent must answer product inquiries and track orders. We need to integrate Salesforce. We decided to use WhatsApp. Our budget is 15000 USD. The deadline is two months.

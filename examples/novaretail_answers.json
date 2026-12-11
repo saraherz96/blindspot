@@ -1,0 +1,29 @@
+{
+  "_comment": "Synthetic client answers for the NovaRetail demo. 'expected_status' is what the rule-based classifier in backend/app/engines/discovery_engine.py returns for each answer (verified by scripts/seed_demo.py --verify-answers). 'matched_term' is the rule term or uncertainty phrase that triggers that outcome.",
+  "answers": [
+    {
+      "rule_id": "CRM_API_ACCESS",
+      "answer": "Our current Salesforce plan does not include API access.",
+      "expected_status": "blocked",
+      "matched_term": "does not include api access"
+    },
+    {
+      "rule_id": "AI_HUMAN_HANDOFF",
+      "answer": "The agent should escalate to a human when a customer requests a refund or reports a damaged product.",
+      "expected_status": "clarified",
+      "matched_term": "escalate to a human when"
+    },
+    {
+      "rule_id": "TRAFFIC_VOLUME",
+      "answer": "We expect about 20000 messages per month, with peaks during seasonal promotions.",
+      "expected_status": "clarified",
+      "matched_term": "messages per month"
+    },
+    {
+      "rule_id": "SUCCESS_METRICS",
+      "answer": "I'm not sure yet. We need to check with the operations team.",
+      "expected_status": "open",
+      "matched_term": "not sure"
+    }
+  ]
+}

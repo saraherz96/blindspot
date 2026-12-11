@@ -1,0 +1,65 @@
+{
+  "_comment": "Hand-authored synthetic ExtractedContext for deterministic seeding. It matches backend/app/schemas/extraction.py. Every 'evidence' value is an exact substring of examples/novaretail_discovery.txt. It is NOT output from a language model.",
+  "goals": [
+    {
+      "title": "Automate customer service with an AI agent",
+      "description": "Use an AI agent to automate customer service for NovaRetail.",
+      "evidence": "NovaRetail wants to automate customer service using an AI agent."
+    }
+  ],
+  "requirements": [
+    {
+      "title": "Answer product inquiries",
+      "description": "The agent must answer customer product inquiries.",
+      "evidence": "The agent must answer product inquiries and track orders."
+    },
+    {
+      "title": "Track orders",
+      "description": "The agent must let customers track orders.",
+      "evidence": "The agent must answer product inquiries and track orders."
+    },
+    {
+      "title": "Integrate Salesforce",
+      "description": "The solution needs an integration with Salesforce.",
+      "evidence": "We need to integrate Salesforce."
+    }
+  ],
+  "systems": [
+    {
+      "title": "Salesforce",
+      "description": "CRM platform to be integrated.",
+      "evidence": "We need to integrate Salesforce."
+    },
+    {
+      "title": "WhatsApp",
+      "description": "Messaging channel selected for customer conversations.",
+      "evidence": "We decided to use WhatsApp."
+    }
+  ],
+  "constraints": [
+    {
+      "title": "Budget of 15000 USD",
+      "description": "The available budget is 15000 USD.",
+      "evidence": "Our budget is 15000 USD."
+    },
+    {
+      "title": "Two-month deadline",
+      "description": "The project must be delivered within two months.",
+      "evidence": "The deadline is two months."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Use WhatsApp as the customer channel",
+      "description": "The client decided to use WhatsApp.",
+      "evidence": "We decided to use WhatsApp."
+    }
+  ],
+  "stakeholders": [
+    {
+      "title": "NovaRetail",
+      "description": "Client organization sponsoring the initiative.",
+      "evidence": "NovaRetail wants to automate customer service using an AI agent."
+    }
+  ]
+}

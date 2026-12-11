@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="20" role="img" aria-label="Ollama: local inference">
+<title>Ollama: local inference</title>
+<clipPath id="r"><rect width="162" height="20" rx="4"/></clipPath>
+<g clip-path="url(#r)"><rect width="51" height="20" fill="#171F32"/><rect x="51" width="111" height="20" fill="#334155"/></g>
+<g fill="#F1F5F9" text-anchor="middle" font-family="Verdana,DejaVu Sans,Geneva,sans-serif" font-size="11">
+<text x="25.5" y="14">Ollama</text><text x="106.5" y="14">local inference</text></g>
+</svg>
