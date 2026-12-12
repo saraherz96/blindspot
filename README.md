@@ -60,7 +60,7 @@ The video shows the core loop: a synthetic NovaRetail conversation → local AI 
 
 - [The problem](#the-problem) · [The solution](#the-solution) · [Key features](#key-features) · [Who it is for](#who-it-is-for)
 - [Product tour](#-product-tour)
-- [Why Relate is essential](#-why-relate-is-essential)
+- [Why Relate is essential](#-why-relate-is-essential) · [How it uses Relate](#how-it-uses-relate)
 - [Architecture](#architecture) · [Knowledge graph model](#knowledge-graph-model)
 - [How questions are prioritized](#how-questions-are-prioritized) · [Continuous discovery](#continuous-discovery)
 - [Quick start](#-quick-start) · [Reproducible demo](#-reproducible-demo) · [Inspecting the persistent graph](#inspecting-the-persistent-graph)
@@ -189,6 +189,35 @@ Discovery is a **connected-context problem**. A BlindSpot matters because of wha
 Relate gives each engagement an **embedded, file-based graph database with Cypher**. That means no server to install, no credentials, and no shared multi-tenant store: `data/projects/<project-id>/graph.rl` is the whole engagement, and it survives restarts.
 
 What runs where, precisely: **Relate stores and serves the graph** (`MERGE`, `MATCH`, `SET`). **Python performs** rule matching, the dependency traversal and scoring over the graph data it reads back. See **[docs/RELATE.md](docs/RELATE.md)** for the queries, file layout and limitations.
+
+## How it uses Relate
+
+BlindSpot uses Relate in single-file mode to maintain
+an independent, persistent knowledge graph for each
+discovery project.
+
+### Storage mode
+
+Single file (persistent storage).
+
+### Persistent store
+
+`data/projects/<project_id>/graph.rl`
+
+### Why single-file mode?
+
+This mode provides:
+
+- Project-level data isolation.
+- Persistent knowledge graphs across sessions.
+- Simplified portability.
+- Independent discovery analysis.
+- Incremental graph updates.
+
+Relate enables BlindSpot to preserve discovery context
+and maintain relationships between business objectives,
+requirements, stakeholders, systems, risks, and
+dependencies.
 
 ## Architecture
 
