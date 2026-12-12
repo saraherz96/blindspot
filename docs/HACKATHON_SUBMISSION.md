@@ -105,7 +105,7 @@ To be precise about scope: Relate stores and queries the graph, while the rule m
 ## Submission checklist
 
 - [ ] Repository URL (public, or shared with the judges)
-- [ ] Demo video recorded and uploaded (the URL is not included in this repository)
-- [ ] Screenshots added to `assets/screenshots/` and enabled in the README
-- [ ] License selected by the author (none is included yet)
+- [x] Demo video recorded and uploaded: https://youtu.be/gKffOz2-vF0 (linked in the README "Product demo" section)
+- [x] Screenshots added to `assets/screenshots/` (01-overview … 09-settings) and shown in the README product tour
+- [x] License selected: MIT (`LICENSE`, © 2026 Sara Maza Hernández)
 - [ ] README links and commands checked on the final commit

@@ -2,63 +2,79 @@
   <img src="assets/blindspot-banner.svg" alt="BlindSpot — Private Discovery Intelligence. Discover what you don't know. Protect what you already know." width="100%">
 </p>
 
+<h3 align="center">The most expensive requirement is often the one nobody thought to ask about.</h3>
+
 <p align="center">
-  <img src="assets/badges/python.svg" alt="Python 3.12">
-  <img src="assets/badges/fastapi.svg" alt="FastAPI">
   <img src="assets/badges/relate.svg" alt="Relate embedded graph">
   <img src="assets/badges/ollama.svg" alt="Ollama local inference">
+  <img src="assets/badges/cloud.svg" alt="No cloud AI">
+  <img src="assets/badges/python.svg" alt="Python 3.12">
+  <img src="assets/badges/fastapi.svg" alt="FastAPI">
   <img src="assets/badges/react.svg" alt="React 19 and TypeScript">
   <img src="assets/badges/cytoscape.svg" alt="Cytoscape.js">
   <img src="assets/badges/tests.svg" alt="31 backend tests passed">
-  <img src="assets/badges/cloud.svg" alt="No cloud AI">
+  <a href="LICENSE"><img src="assets/badges/license.svg" alt="License: MIT"></a>
 </p>
 
-> **The most expensive requirement is often the one nobody thought to ask about.**
+<p align="center">
+  <a href="#-product-demo"><b>Demo</b></a> ·
+  <a href="#-product-tour"><b>Product tour</b></a> ·
+  <a href="#-why-relate-is-essential"><b>Why Relate</b></a> ·
+  <a href="#-quick-start"><b>Quick start</b></a> ·
+  <a href="#-reproducible-demo"><b>Reproducible demo</b></a> ·
+  <a href="docs/RELATE.md"><b>Relate deep dive</b></a> ·
+  <a href="docs/PRIVACY.md"><b>Privacy</b></a>
+</p>
 
-**BlindSpot** is a local-first discovery intelligence platform for AI consultants, cloud architects, solution engineers and presales teams. It turns client conversations into a **persistent, connected knowledge graph**, detects **missing requirements and architectural risks**, and recommends the **next best discovery question**, with an explanation you can trace back to the graph.
+---
 
-Inference runs on your machine through **Ollama**. Every engagement is stored in its own embedded **Relate** graph database file. No cloud AI service is called.
+**BlindSpot** is a local-first discovery intelligence platform for AI consultants, cloud architects, solution engineers and presales teams. It turns client conversations into a **persistent, connected knowledge graph** in **Relate**, detects **missing requirements and architectural risks**, and recommends the **next best discovery question**, with a score you can trace back to the graph.
 
-Built for the **Relate by Neo4j hackathon** by **Sara Maza Hernández**.
+Inference runs on your machine through **Ollama**. Each engagement is stored in its own embedded Relate database file. No cloud AI service is called.
+
+<p align="center">
+  <a href="assets/screenshots/04-knowledge-graph.png">
+    <img src="assets/screenshots/04-knowledge-graph.png" alt="BlindSpot Living Knowledge Graph: 53 nodes and 80 relationships persisted locally in Relate, with entity filters and a critical Salesforce API Access BlindSpot" width="100%">
+  </a>
+  <br>
+  <sub><b>Living Knowledge Graph.</b> Every goal, requirement, system, decision, piece of evidence and BlindSpot from a discovery session, persisted in the project's own Relate database.</sub>
+</p>
+
+## 🎬 Product demo
+
+<p align="center">
+  <a href="https://youtu.be/gKffOz2-vF0">
+    <img src="assets/demo-video-thumbnail.svg" alt="Watch the BlindSpot product demo on YouTube" width="85%">
+  </a>
+  <br>
+  <a href="https://youtu.be/gKffOz2-vF0"><b>▶ Watch the demo on YouTube</b></a>
+</p>
+
+To reproduce the same flow on your machine, follow the step-by-step [demo guide](docs/DEMO.md).
+
+The video shows the core loop: a synthetic NovaRetail conversation → local AI extraction → Relate knowledge graph → BlindSpots → the next best question → the client answers *"Our current Salesforce plan does not include API access"* → a **confirmed blocker** and re-ranked priorities.
 
 ---
 
 ## Contents
 
-- [Elevator pitch](#elevator-pitch)
-- [The problem](#the-problem)
-- [The solution](#the-solution)
-- [Key features](#key-features)
-- [Who it is for](#who-it-is-for)
-- [Why Relate is essential](#why-relate-is-essential)
-- [Architecture](#architecture)
-- [Knowledge graph model](#knowledge-graph-model)
-- [How questions are prioritized](#how-questions-are-prioritized)
-- [Continuous discovery](#continuous-discovery)
-- [Local-first privacy](#local-first-privacy)
-- [Technology stack](#technology-stack)
-- [Repository structure](#repository-structure)
-- [Getting started](#getting-started)
-- [Demo: NovaRetail](#demo-novaretail)
-- [Inspecting the persistent graph](#inspecting-the-persistent-graph)
-- [API reference](#api-reference)
-- [Testing](#testing)
-- [Screenshots](#screenshots)
-- [Known limitations](#known-limitations)
-- [Roadmap](#roadmap)
-- [Hackathon and author](#hackathon-and-author)
+- [The problem](#the-problem) · [The solution](#the-solution) · [Key features](#key-features) · [Who it is for](#who-it-is-for)
+- [Product tour](#-product-tour)
+- [Why Relate is essential](#-why-relate-is-essential)
+- [Architecture](#architecture) · [Knowledge graph model](#knowledge-graph-model)
+- [How questions are prioritized](#how-questions-are-prioritized) · [Continuous discovery](#continuous-discovery)
+- [Quick start](#-quick-start) · [Reproducible demo](#-reproducible-demo) · [Inspecting the persistent graph](#inspecting-the-persistent-graph)
+- [API reference](#api-reference) · [Local-first privacy](#-local-first-privacy) · [Testing](#testing)
+- [Technology stack](#technology-stack) · [Repository structure](#repository-structure)
+- [Known limitations](#known-limitations) · [Roadmap](#roadmap) · [Author](#author) · [License](#license)
 
-Deeper documentation: [Architecture](docs/ARCHITECTURE.md) · [Relate integration](docs/RELATE.md) · [Privacy](docs/PRIVACY.md) · [Demo guide](docs/DEMO.md) · [Submission](docs/HACKATHON_SUBMISSION.md)
+Deeper documentation: [Architecture](docs/ARCHITECTURE.md) · [Relate integration](docs/RELATE.md) · [Privacy](docs/PRIVACY.md) · [Demo guide](docs/DEMO.md) · [Hackathon submission](docs/HACKATHON_SUBMISSION.md)
 
 ---
 
-## Elevator pitch
+## The problem
 
 Discovery calls produce notes, not structure. A sentence like *"we need to integrate Salesforce"* hides questions that decide whether a project is feasible: *Does the Salesforce plan include API access? How will customer consent be collected on WhatsApp? When must the AI agent hand off to a human?*
-
-BlindSpot extracts goals, requirements, systems, constraints, decisions and stakeholders from a conversation using a **local LLM**. It connects them, with their verbatim evidence, in a **Relate graph** and runs **discovery rules over that connected context**. It then ranks the open questions by how much of the project each one touches. When the client answers, the graph updates. A missing answer becomes either *clarified* or a **confirmed blocker**, and the priorities are recalculated.
-
-## The problem
 
 - Requirements gaps surface late, after estimates, architecture and commitments are made.
 - Discovery knowledge lives in scattered notes. Nothing links *"we chose WhatsApp"* to the privacy question it raises, or *"integrate Salesforce"* to the API-access risk it depends on.
@@ -66,6 +82,8 @@ BlindSpot extracts goals, requirements, systems, constraints, decisions and stak
 - Checklists are flat. They do not say **which** open question matters most **for this project**.
 
 ## The solution
+
+BlindSpot extracts goals, requirements, systems, constraints, decisions and stakeholders from a conversation using a **local LLM**. It connects them, with their verbatim evidence, in a **Relate graph** and runs **discovery rules over that connected context**. It then ranks open questions by how much of the project each one touches. When the client answers, the graph updates. A missing answer becomes either *clarified* or a **confirmed blocker**, and the priorities are recalculated.
 
 | Step | What BlindSpot does | Where it happens |
 |---|---|---|
@@ -78,26 +96,99 @@ BlindSpot extracts goals, requirements, systems, constraints, decisions and stak
 
 ## Key features
 
-- **Local AI context extraction** with any installed Ollama model, structured output and evidence validation.
-- **Persistent knowledge graph per project.** One embedded Relate database file per engagement, kept across restarts.
-- **Rule-based BlindSpot detection** across integration, privacy, AI safety, business value, architecture, data integration and AI quality.
-- **Explainable next best question.** The score breakdown is visible, with the affected goals, requirements, decisions, systems, risks and evidence.
-- **Continuous discovery.** Answers are sanitized, classified and persisted as `Answer` and `Evidence` nodes. Blockers activate risks.
-- **Adaptive local intelligence.** Recommends an inference mode from available RAM. This is an estimate and advisory only.
-- **Interactive web app.** An overview dashboard, a guided discovery pipeline, and a living Cytoscape knowledge graph with dependency-path highlighting. It also has BlindSpot, question, timeline, privacy and system views.
-- **Deterministic demo seeding** so the graph can be explored without waiting for LLM inference.
+| | |
+|---|---|
+| 🧠 **Local AI context extraction** | Any installed Ollama model, JSON-schema structured output and verbatim evidence validation |
+| 🕸️ **Persistent knowledge graph per project** | One embedded Relate database file per engagement, kept across restarts |
+| 🎯 **Rule-based BlindSpot detection** | Integration, privacy, AI safety, business value, architecture, data integration and AI quality |
+| 📊 **Explainable next best question** | A visible score breakdown and every affected goal, requirement, decision, system, risk and piece of evidence |
+| 🔁 **Continuous discovery** | Answers are sanitized, classified and persisted as `Answer` + `Evidence`. Blockers activate risks |
+| ⚙️ **Adaptive local intelligence** | Recommends an inference mode from available RAM (an estimate, advisory only) |
+| 🖥️ **Interactive web app** | Overview dashboard, live discovery pipeline, Cytoscape graph with dependency-path highlighting, BlindSpot, question, timeline, privacy and system views |
+| 🧪 **Deterministic demo seeding** | Explore the full graph without waiting for LLM inference |
 
 ## Who it is for
 
 AI consultants, cloud and solution architects, solution and presales engineers, and technical consulting teams who run client discovery and handle confidential information.
 
-## Why Relate is essential
+---
+
+## 🧭 Product tour
+
+> All screenshots are real captures of the running application on a local test project. Click any image to open it at full size.
+
+### Intelligence Overview
+
+<p align="center">
+  <a href="assets/screenshots/01-overview.png"><img src="assets/screenshots/01-overview.png" alt="Intelligence Overview with knowledge graph preview, next best question, discovery completeness, entity distribution and unresolved BlindSpots by severity" width="100%"></a>
+  <br><sub>Project intelligence at a glance: a live graph preview, the next best question with its score, discovery completeness (answered questions, not project readiness), entity distribution and unresolved BlindSpots by severity.</sub>
+</p>
+
+### Local AI discovery pipeline
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="assets/screenshots/03-discovery-workspace.png"><img src="assets/screenshots/03-discovery-workspace.png" alt="Discovery Workspace with project context, client conversation and the five-stage discovery pipeline" width="100%"></a>
+      <br><sub><b>Discovery Workspace.</b> Paste a client conversation (held in memory only) and run a five-stage pipeline that reports real backend states: sanitization, local extraction, graph construction, detection and prioritization.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="assets/screenshots/03-discovery-workspace-inference.png"><img src="assets/screenshots/03-discovery-workspace-inference.png" alt="Local inference panel with installed Ollama model, available RAM and inference mode recommendation" width="100%"></a>
+      <br><sub><b>Local inference.</b> Choose any installed Ollama model. BlindSpot shows available memory and an advisory inference mode, and warns when resources are low.</sub>
+    </td>
+  </tr>
+</table>
+
+### Interactive Knowledge Graph
+
+<p align="center">
+  <a href="assets/screenshots/04-knowledge-graph-expanded.png"><img src="assets/screenshots/04-knowledge-graph-expanded.png" alt="Expanded knowledge graph view with labeled entities, evidence nodes and the Salesforce API Access BlindSpot connected by dependency edges" width="100%"></a>
+  <br><sub>Expanded graph view. Each entity type has its own color <i>and</i> shape. Red dashed <code>DEPENDS_ON</code> edges show what a BlindSpot puts at risk. Selecting a node opens its relationships; selecting a BlindSpot highlights its dependency path. Search, type filters, layouts and relationship labels are built in.</sub>
+</p>
+
+### BlindSpot detection and explainable prioritization
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="assets/screenshots/05-blindspots.png"><img src="assets/screenshots/05-blindspots.png" alt="BlindSpots workspace showing the Salesforce API Access BlindSpot with recommended question, affected entities and supporting evidence" width="100%"></a>
+      <br><sub><b>BlindSpots.</b> Open, clarified and blocked gaps, with the recommended question, affected entities and the verbatim evidence that triggered them.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="assets/screenshots/06-question-intelligence.png"><img src="assets/screenshots/06-question-intelligence.png" alt="Question Intelligence showing the next best question, priority score 13 and its score breakdown" width="100%"></a>
+      <br><sub><b>Question Intelligence.</b> The next best question, with a transparent score (<code>3×severity + 2×decisions + goals + requirements</code>), why it matters, and a form to record the client's answer.</sub>
+    </td>
+  </tr>
+</table>
+
+### Continuous discovery, privacy and system
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="assets/screenshots/07-discovery-timeline.png"><img src="assets/screenshots/07-discovery-timeline.png" alt="Discovery Timeline before any answers are recorded" width="100%"></a>
+      <br><sub><b>Discovery Timeline</b> (shown before any answers). Every client answer is listed with its outcome: clarified, confirmed blocker or unresolved.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="assets/screenshots/08-privacy-center.png"><img src="assets/screenshots/08-privacy-center.png" alt="Privacy Center showing local inference, embedded graph database, masking, no external APIs and encryption at rest not implemented" width="100%"></a>
+      <br><sub><b>Privacy Center.</b> The posture reported by the backend, including what is <i>not</i> implemented (encryption at rest, authentication).</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="assets/screenshots/09-settings.png"><img src="assets/screenshots/09-settings.png" alt="Settings showing backend connection, Ollama availability, cloud fallback disabled, hardware and installed models" width="100%"></a>
+      <br><sub><b>Settings.</b> Live backend, Ollama, hardware and installed-model information, with cloud fallback disabled.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🔗 Why Relate is essential
 
 Discovery is a **connected-context problem**. A BlindSpot matters because of what depends on it. The Salesforce API-access question matters because the *Integrate Salesforce* requirement and the *Salesforce* system depend on it, and both trace back to the project goal. BlindSpot persists exactly those relationships (`DEPENDS_ON`, `RESOLVED_BY`, `INTRODUCES`, `SUPPORTED_BY`, `HAS_ANSWER`) and ranks questions from them.
 
 Relate gives each engagement an **embedded, file-based graph database with Cypher**. That means no server to install, no credentials, and no shared multi-tenant store: `data/projects/<project-id>/graph.rl` is the whole engagement, and it survives restarts.
 
-What runs where, precisely: **Relate stores and serves the graph** (`MERGE`, `MATCH`, `SET`). **Python performs** rule matching, the dependency traversal and scoring over the graph data it reads back. See [docs/RELATE.md](docs/RELATE.md) for the queries, file layout and limitations.
+What runs where, precisely: **Relate stores and serves the graph** (`MERGE`, `MATCH`, `SET`). **Python performs** rule matching, the dependency traversal and scoring over the graph data it reads back. See **[docs/RELATE.md](docs/RELATE.md)** for the queries, file layout and limitations.
 
 ## Architecture
 
@@ -157,9 +248,7 @@ graph LR
     B -->|SUPPORTED_BY| E2
 ```
 
-Each Project relationship type goes to its matching label (`HAS_GOAL` → `Goal`, `USES_SYSTEM` → `System`, …).
-
-A context entity gets a `DEPENDS_ON` edge to a BlindSpot when its title or description contains one of that rule's trigger phrases (for example, `salesforce` → *Salesforce API Access*).
+Each Project relationship type goes to its matching label (`HAS_GOAL` → `Goal`, `USES_SYSTEM` → `System`, …). A context entity gets a `DEPENDS_ON` edge to a BlindSpot when its title or description contains one of that rule's trigger phrases (for example, `salesforce` → *Salesforce API Access*).
 
 ## How questions are prioritized
 
@@ -205,60 +294,9 @@ sequenceDiagram
 
 The classifier is deterministic substring matching against each rule's terms. The consultant can instead choose the outcome manually (`outcome` field). Answer outcomes persist (`answer_override`) and take precedence when detection runs again.
 
-## Local-first privacy
+---
 
-- **Local inference only.** The backend calls Ollama at `OLLAMA_BASE_URL`, which defaults to `http://127.0.0.1:11434`. `/api/intelligence/capabilities` reports `cloud_fallback_enabled: false`.
-- **Masking before inference and before persistence**, for these categories: `PASSWORD`, `API_KEY`, `TOKEN`, `EMAIL`, `IP`, `CURP`, `RFC`, `PHONE`.
-- **Per-project embedded storage** on the local disk. The raw conversation text is not persisted by the backend. The web app keeps it in memory only.
-- **Not implemented:** encryption at rest, authentication or authorization. Masking is regex-based and will miss sensitive data that does not match a pattern (for example, person names). This is a **prototype** and makes no compliance claims.
-
-Read [docs/PRIVACY.md](docs/PRIVACY.md) before using BlindSpot with real client material.
-
-## Technology stack
-
-| Layer | Technology |
-|---|---|
-| Graph storage | **Relate** `relate-db 1.6.0` (embedded, file-based, Cypher) |
-| Local inference | **Ollama** (`/api/tags`, `/api/generate` with JSON-schema structured output) |
-| Backend | Python 3.12, FastAPI, Pydantic v2, pydantic-settings, httpx, psutil, Uvicorn |
-| Frontend | React 19, TypeScript (strict), Vite 8, Tailwind CSS 4, React Router 7, Axios, Cytoscape.js, Motion, Recharts, Lucide |
-| Tests | pytest (backend), TypeScript build + oxlint (frontend) |
-
-`backend/requirements.txt` pins the full development environment. The application code imports only fastapi, pydantic, pydantic-settings, httpx, psutil and relate, and runs on uvicorn. The other pinned packages (for example networkx, pymupdf, onnxruntime) are not imported by the current app.
-
-## Repository structure
-
-```
-blindspot/
-├── assets/                     # Logo, banner, local badges, screenshots/ (to be added)
-├── backend/
-│   ├── app/
-│   │   ├── api/                # FastAPI routers
-│   │   ├── engines/            # blindspot_engine, question_engine, discovery_engine
-│   │   ├── intelligence/       # ollama_provider, system_detector
-│   │   ├── knowledge/          # discovery_rules.py (8 rules)
-│   │   ├── prompts/            # extraction system prompt
-│   │   ├── schemas/            # Pydantic request/response models
-│   │   ├── services/           # relate, graph, extraction, privacy, project services
-│   │   ├── config.py           # settings (env-overridable)
-│   │   └── main.py             # app, CORS, /health, /api/system/resources
-│   ├── tests/                  # pytest suite (31 tests)
-│   ├── test_*.py               # manual smoke scripts (Ollama / Relate); not part of pytest
-│   └── requirements.txt
-├── frontend/                   # React + Vite web app (see frontend/README.md)
-├── docs/                       # ARCHITECTURE, RELATE, PRIVACY, DEMO, HACKATHON_SUBMISSION
-├── examples/
-│   ├── novaretail_discovery.txt   # synthetic conversation
-│   ├── novaretail_context.json    # hand-authored synthetic extraction fixture
-│   ├── novaretail_answers.json    # synthetic answers (blocked / clarified / open)
-│   └── demo_graph.rl              # pre-built synthetic Relate store
-├── scripts/
-│   ├── seed_demo.py            # create a synthetic demo project (fixture or AI mode)
-│   └── inspect_graph.py        # read-only graph inspection
-└── data/projects/<id>/graph.rl # local project stores (git-ignored)
-```
-
-## Getting started
+## 🚀 Quick start
 
 ### Prerequisites
 
@@ -318,7 +356,7 @@ The dev server must run on port **5173**: the backend's CORS policy allows only 
 
 > If a port is already in use, an earlier backend or Vite process is still running. Stop it, or reuse it.
 
-## Demo: NovaRetail
+## 🧪 Reproducible demo
 
 The demo uses only synthetic data from `examples/`. There are two paths, documented step by step in **[docs/DEMO.md](docs/DEMO.md)**:
 
@@ -385,6 +423,15 @@ Base URL `http://127.0.0.1:8000` · OpenAPI UI at `/docs`.
 | POST | `/api/privacy/sanitize` | Mask sensitive data in a text |
 | GET | `/api/privacy/status` | Privacy posture reported by the service |
 
+## 🔒 Local-first privacy
+
+- **Local inference only.** The backend calls Ollama at `OLLAMA_BASE_URL`, which defaults to `http://127.0.0.1:11434`. `/api/intelligence/capabilities` reports `cloud_fallback_enabled: false`.
+- **Masking before inference and before persistence**, for these categories: `PASSWORD`, `API_KEY`, `TOKEN`, `EMAIL`, `IP`, `CURP`, `RFC`, `PHONE`.
+- **Per-project embedded storage** on the local disk. The raw conversation text is not persisted by the backend. The web app keeps it in memory only.
+- **Not implemented:** encryption at rest, authentication or authorization. Masking is regex-based and will miss sensitive data that does not match a pattern (for example, person names). This is a **prototype** and makes no compliance claims.
+
+Read [docs/PRIVACY.md](docs/PRIVACY.md) before using BlindSpot with real client material.
+
 ## Testing
 
 ```bash
@@ -409,25 +456,53 @@ npm run lint                                 # oxlint
 
 The extraction step was verified manually. The automated tests cover privacy masking, rules, detection, ranking and answer classification with mocked persistence. There are no automated tests for the LLM extraction or the frontend.
 
-## Screenshots
+## Technology stack
 
-> Screenshots are not committed yet. Add PNGs to `assets/screenshots/` with these names and uncomment the image lines.
-
-| View | File |
+| Layer | Technology |
 |---|---|
-| Intelligence Overview | `assets/screenshots/overview.png` |
-| Discovery pipeline (completed) | `assets/screenshots/discovery-pipeline.png` |
-| Knowledge graph: Salesforce BlindSpot dependency path | `assets/screenshots/graph-blindspot.png` |
-| Question Intelligence: confirmed blocker | `assets/screenshots/question-blocked.png` |
-| Discovery Timeline | `assets/screenshots/timeline.png` |
+| Graph storage | **Relate** `relate-db 1.6.0` (embedded, file-based, Cypher) |
+| Local inference | **Ollama** (`/api/tags`, `/api/generate` with JSON-schema structured output) |
+| Backend | Python 3.12, FastAPI, Pydantic v2, pydantic-settings, httpx, psutil, Uvicorn |
+| Frontend | React 19, TypeScript (strict), Vite 8, Tailwind CSS 4, React Router 7, Axios, Cytoscape.js, Motion, Recharts, Lucide |
+| Tests | pytest (backend), TypeScript build + oxlint (frontend) |
 
-<!--
-![Intelligence Overview](assets/screenshots/overview.png)
-![Discovery pipeline](assets/screenshots/discovery-pipeline.png)
-![Knowledge graph](assets/screenshots/graph-blindspot.png)
-![Confirmed blocker](assets/screenshots/question-blocked.png)
-![Discovery Timeline](assets/screenshots/timeline.png)
--->
+`backend/requirements.txt` pins the full development environment. The application code imports only fastapi, pydantic, pydantic-settings, httpx, psutil and relate, and runs on uvicorn. The other pinned packages (for example networkx, pymupdf, onnxruntime) are not imported by the current app.
+
+## Repository structure
+
+```
+blindspot/
+├── assets/
+│   ├── blindspot-banner.svg, blindspot-logo.svg, demo-video-thumbnail.svg
+│   ├── badges/                 # local SVG badges (no external image services)
+│   └── screenshots/            # 01-overview … 09-settings (real application captures)
+├── backend/
+│   ├── app/
+│   │   ├── api/                # FastAPI routers
+│   │   ├── engines/            # blindspot_engine, question_engine, discovery_engine
+│   │   ├── intelligence/       # ollama_provider, system_detector
+│   │   ├── knowledge/          # discovery_rules.py (8 rules)
+│   │   ├── prompts/            # extraction system prompt
+│   │   ├── schemas/            # Pydantic request/response models
+│   │   ├── services/           # relate, graph, extraction, privacy, project services
+│   │   ├── config.py           # settings (env-overridable)
+│   │   └── main.py             # app, CORS, /health, /api/system/resources
+│   ├── tests/                  # pytest suite (31 tests)
+│   ├── test_*.py               # manual smoke scripts (Ollama / Relate); not part of pytest
+│   └── requirements.txt
+├── frontend/                   # React + Vite web app (see frontend/README.md)
+├── docs/                       # ARCHITECTURE, RELATE, PRIVACY, DEMO, HACKATHON_SUBMISSION
+├── examples/
+│   ├── novaretail_discovery.txt   # synthetic conversation
+│   ├── novaretail_context.json    # hand-authored synthetic extraction fixture
+│   ├── novaretail_answers.json    # synthetic answers (blocked / clarified / open)
+│   └── demo_graph.rl              # pre-built synthetic Relate store
+├── scripts/
+│   ├── seed_demo.py            # create a synthetic demo project (fixture or AI mode)
+│   └── inspect_graph.py        # read-only graph inspection
+├── data/projects/<id>/graph.rl # local project stores (git-ignored)
+└── LICENSE                     # MIT
+```
 
 ## Known limitations
 
@@ -449,9 +524,21 @@ The extraction step was verified manually. The automated tests cover privacy mas
 - Encryption at rest and authentication for shared deployments.
 - Automated tests for extraction (with a mocked model) and the web app.
 
-## Hackathon and author
+## Author
 
-- **Hackathon:** Relate by Neo4j
-- **Project:** BlindSpot · Private Discovery Intelligence
-- **Author:** Sara Maza Hernández
-- **License:** not yet selected.
+<table>
+  <tr>
+    <td><img src="assets/blindspot-logo.svg" alt="BlindSpot logo" width="72"></td>
+    <td>
+      <b>Sara Maza Hernández</b><br>
+      Creator of BlindSpot · Private Discovery Intelligence<br>
+      Built for the <b>Relate by Neo4j hackathon</b>, 2026
+    </td>
+  </tr>
+</table>
+
+## License
+
+BlindSpot is released under the [MIT License](LICENSE). © 2026 Sara Maza Hernández.
+
+Third-party dependencies (Python packages in `backend/requirements.txt` and npm packages in `frontend/package.json`) remain under their own licenses.
